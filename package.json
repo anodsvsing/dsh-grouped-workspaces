@@ -1,0 +1,59 @@
+{
+  "name": "@anodsvsing/dsh-grouped-workspaces",
+  "version": "0.1.0",
+  "description": "Grouped workspaces for DSH: adds a group layer above the workspace list.",
+  "type": "module",
+  "license": "MIT",
+  "author": "anodsvsing",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anodsvsing/dsh-grouped-workspaces.git"
+  },
+  "homepage": "https://github.com/anodsvsing/dsh-grouped-workspaces#readme",
+  "bugs": {
+    "url": "https://github.com/anodsvsing/dsh-grouped-workspaces/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "workspace",
+    "group"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md",
+    "vendor/*"
+  ],
+  "scripts": {
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-runtime",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

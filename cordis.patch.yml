@@ -1,0 +1,13 @@
+# dsh-grouped-workspaces bundle patch
+#
+# Insert this plugin as its own Loader row and disable the built-in workspace
+# browser. The plugin's client apply() provides the `uiWorkspace` service the
+# disabled row used to own, so entries injecting that service keep working.
+#
+# Reverting = removing this bundle from dsh.profile.bundles.
+- insert:
+    - id: grouped-workspaces
+      name: '@anodsvsing/dsh-grouped-workspaces'
+- id: ui-workspace
+  name: '@deepseek-ai/dsh-client-ui-workspace'
+  disabled: true

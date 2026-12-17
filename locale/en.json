@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Grouped Workspaces",
+    "description": "Adds a group layer above the sidebar workspace list: a default group plus custom groups with folding, drag reorder and cross-group moves."
+  }
+}
