@@ -1,5 +1,7 @@
 # 工作区分组（dsh-grouped-workspaces）
 
+[English](README.en.md) | 中文
+
 DeepSeek Harness（DSH）插件：在侧边栏的工作区列表之上增加一层用户自定义分组，并提供「关注工作区」快捷入口。
 
 - **分组**：默认分组 + 任意自定义组；支持折叠、重命名、拖动排序、跨组移动
