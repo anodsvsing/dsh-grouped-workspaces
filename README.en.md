@@ -5,6 +5,7 @@ DeepSeek Harness (DSH) plugin that adds a user-defined group layer above the sid
 - **Groups**: a built-in default group plus any number of custom groups; supports collapsing, renaming, drag reordering and moving workspaces between groups.
 - **Pinned workspaces**: choose **Pin workspace** (`关注工作区`) from a workspace's `⋯` menu. Pinned workspaces appear at the top of the sidebar. Clicking one opens its most recently updated **non-archived** session (or starts a new one if none is available).
 - **Unpin**: use the `×` on the right of a pinned row. The workspace menu only offers the pin action, not a duplicate unpin entry.
+- **Running indicator**: when any session in a pinned workspace (including sub-agents) is running, a spinner appears right after the workspace name. Long names are truncated with an ellipsis while the spinner keeps its space. Waiting for approval or an answer does not count as running.
 - **Keyboard switching**: `Ctrl+↑` / `Ctrl+↓` cycle through pinned workspaces. While `Ctrl` is held the HUD only previews the selection; releasing `Ctrl` switches to the selected workspace. `Esc` cancels.
 - **Groups & deletion**: empty groups are deleted immediately; deleting a non-empty group shows a confirmation with the workspace count and moves its workspaces into the default group.
 - **Archives**: when the view option **Session filter** is set to **All sessions**, archived sessions are listed after active sessions inside each workspace.

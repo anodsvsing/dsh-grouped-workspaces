@@ -1170,8 +1170,11 @@ window.__ModuleLoader__.load({
 .gw-pin-top{padding:0 4px 6px}
 .gw-pin-row{display:flex;align-items:center;gap:4px;width:100%;box-sizing:border-box;height:28px;padding:0 4px 0 20px;border-radius:7px;color:inherit}
 .gw-pin-row:hover{background:var(--dsw-alias-bg-layer-2,#f3f4f6)}
-.gw-pin-main{flex:1;min-width:0;display:flex;align-items:center;height:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
-.gw-pin-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gw-pin-spinner{flex:none;width:13px;height:13px;margin-left:0;box-sizing:border-box;border:1.5px solid rgba(128,128,128,.35);border-top-color:#4d6bfe;border-radius:50%;animation:gw-pin-spin .8s linear infinite}
+@keyframes gw-pin-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.gw-pin-spinner{animation:none;width:8px;height:8px;border:0;background:#4d6bfe;border-radius:50%}}
+.gw-pin-main{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.gw-pin-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gw-pin-remove{flex:none;display:flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dsw-alias-label-tertiary,#8a8f98);font:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.55}
 .gw-pin-row:hover .gw-pin-remove{opacity:.9}
 .gw-pin-remove:hover{background:rgba(0,0,0,.1);color:#dc2626;opacity:1}
@@ -4156,12 +4159,27 @@ window.__ModuleLoader__.load({
 			const addShortcut = shortcuts.find((row) => row.id === "workspace.add");
 			const shortcutState = useWorkspaceShortcuts((state) => state);
 			const list = useSessions((state) => state);
+			const statuses = useSessionStatus((state) => state);
 			const storedWorkspaces = useWorkspaces((state) => state.items);
 			const defaultWorkspaceName = t("workspace.defaultName");
 			const workspaces = (0, react.useMemo)(() => storedWorkspaces.map((workspace) => ({
 				...workspace,
 				title: workspaceDisplayTitle(workspace.title, defaultWorkspaceName)
 			})), [storedWorkspaces, defaultWorkspaceName]);
+			const gwRunningWorkspaces = (0, react.useMemo)(() => {
+				const running = /* @__PURE__ */ new Set();
+				const statusesMap = statuses instanceof Map ? statuses : /* @__PURE__ */ new Map();
+				const isRunning = (id) => (statusesMap.get(id)?.running ?? list.byId[id]?.running) === true;
+				for (const workspace of workspaces) {
+					for (const sessionId of workspace.sessionIds) {
+						if (isRunning(sessionId) || runningChildCount(list, sessionId, statusesMap) > 0) {
+							running.add(workspace.workspaceId);
+							break;
+						}
+					}
+				}
+				return running;
+			}, [list, statuses, workspaces]);
 			const workspacePhase = useWorkspaces((state) => state.phase);
 			const workspaceStreamState = useWorkspaces((state) => state.state);
 			const archivedSessionIds = useWorkspaces((state) => state.archivedSessionIds);
@@ -4562,15 +4580,24 @@ window.__ModuleLoader__.load({
 							gwPinnedIds.map((workspaceId) => {
 								const pinnedWorkspace = workspaces.find((w) => w.workspaceId === workspaceId);
 								if (pinnedWorkspace === void 0) return null;
+								const isRunning = gwRunningWorkspaces.has(workspaceId);
+								const pinnedLabel = pinnedWorkspace.title || pinnedWorkspace.path || workspaceId;
 								return (0, react_jsx_runtime.jsxs)("div", {
 									className: "gw-pin-row",
 									title: pinnedWorkspace.path,
 									children: [
-										(0, react_jsx_runtime.jsx)("button", {
+										(0, react_jsx_runtime.jsxs)("button", {
 											type: "button",
 											className: "gw-pin-main",
+											"aria-label": pinnedLabel + (isRunning ? "，有会话正在运行" : ""),
 											onClick: () => gwOpenPinnedTop(workspaceId),
-											children: (0, react_jsx_runtime.jsx)("span", { className: "gw-pin-name", children: pinnedWorkspace.title || pinnedWorkspace.path || workspaceId })
+											children: [
+												(0, react_jsx_runtime.jsx)("span", { className: "gw-pin-name", children: pinnedLabel }),
+												isRunning && (0, react_jsx_runtime.jsx)("span", {
+													className: "gw-pin-spinner",
+													"aria-hidden": true
+												})
+											]
 										}),
 										(0, react_jsx_runtime.jsx)("button", {
 											type: "button",
