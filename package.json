@@ -1,6 +1,6 @@
 {
   "name": "@anodsvsing/dsh-grouped-workspaces",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Grouped workspaces for DSH: adds a group layer above the workspace list.",
   "type": "module",
   "license": "MIT",

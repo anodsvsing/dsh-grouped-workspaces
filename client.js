@@ -1173,7 +1173,7 @@ window.__ModuleLoader__.load({
 .gw-pin-spinner{flex:none;width:13px;height:13px;margin-left:0;box-sizing:border-box;border:1.5px solid rgba(128,128,128,.35);border-top-color:#4d6bfe;border-radius:50%;animation:gw-pin-spin .8s linear infinite}
 @keyframes gw-pin-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.gw-pin-spinner{animation:none;width:8px;height:8px;border:0;background:#4d6bfe;border-radius:50%}}
-.gw-pin-main{flex:1;min-width:0;display:flex;align-items:center;gap:2px;height:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.gw-pin-main{flex:1;min-width:0;display:flex;align-items:center;gap:4px;height:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .gw-pin-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gw-pin-remove{flex:none;display:flex;align-items:center;justify-content:center;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--dsw-alias-label-tertiary,#8a8f98);font:inherit;font-size:14px;line-height:1;cursor:pointer;opacity:.55}
 .gw-pin-row:hover .gw-pin-remove{opacity:.9}
